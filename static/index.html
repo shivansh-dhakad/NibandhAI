@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NibandhAI — UPSC Essay Evaluator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,72,400;0,72,500;0,72,600;1,72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="paper-texture" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="wordmark">
+      <span class="wordmark-main">Nibandh<em>AI</em></span>
+      <span class="wordmark-sub">an examiner's read of your UPSC essay &middot; running locally</span>
+    </div>
+    <nav class="view-switch" role="radiogroup" aria-label="View">
+      <button type="button" class="provider-pill active" data-view="new" role="radio" aria-checked="true">New Essay</button>
+      <button type="button" class="provider-pill" data-view="history" role="radio" aria-checked="false">History</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="intake" id="intake-section">
+    <form id="eval-form" novalidate>
+
+      <div class="field">
+        <label for="topic-input" class="field-label">Topic / Quote</label>
+        <input id="topic-input" name="topic" type="text" class="topic-input"
+               placeholder="Enter the topic of the essay."
+               autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="essay-input" class="field-label">Essay</label>
+        <div class="ruled-sheet">
+          <textarea id="essay-input" name="essay" class="essay-input" rows="16"
+            placeholder="Paste your essay here — write as you would in the exam booklet."></textarea>
+        </div>
+        <div class="essay-meta">
+          <span id="word-count">0 words</span>
+        </div>
+      </div>
+
+      <div class="model-row">
+        <button type="submit" class="submit-btn" id="submit-btn">
+          <span class="submit-label">Evaluate Essay</span>
+          <span class="submit-arrow" aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+    </form>
+  </section>
+
+  <section class="loading" id="loading-section" hidden>
+    <div class="loading-inner">
+      <div class="loading-mark" aria-hidden="true"></div>
+      <p class="loading-text" id="loading-text">Starting evaluation&hellip;</p>
+      <p class="loading-progress" id="loading-progress"></p>
+    </div>
+  </section>
+
+  <section class="history-list" id="history-section" hidden>
+    <h2 class="section-title">Past Evaluations</h2>
+    <p class="history-empty" id="history-empty" hidden>No essays evaluated yet — evaluate one and it'll show up here.</p>
+    <div class="history-items" id="history-items"></div>
+  </section>
+
+  <section class="results" id="results-section" hidden>
+
+    <div class="verdict-row">
+      <div class="stamp" id="score-stamp">
+        <div class="stamp-inner">
+          <span class="stamp-score" id="stamp-score">--</span>
+          <span class="stamp-outof">/ 10</span>
+        </div>
+      </div>
+
+      <div class="verdict-meta">
+        <div class="verdict-line">
+          <span class="verdict-label">Confidence</span>
+          <span class="verdict-value" id="confidence-value">--</span>
+        </div>
+        <div class="verdict-line" id="consistency-row">
+          <span class="verdict-label">Judge</span>
+          <span class="verdict-value" id="consistency-value">--</span>
+        </div>
+        <div class="verdict-line">
+          <span class="verdict-label">Length</span>
+          <span class="verdict-value" id="length-value">--</span>
+        </div>
+        <div class="verdict-line">
+          <span class="verdict-label">Source</span>
+          <span class="verdict-value" id="source-value">--</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="judge-issues" id="judge-issues" hidden></div>
+
+    <article class="final-report">
+      <h2 class="section-title">Examiner's Report</h2>
+      <div class="report-body" id="report-body"></div>
+    </article>
+
+    <div class="dimensions">
+      <h2 class="section-title">Rubric Breakdown</h2>
+      <div class="dimension-grid" id="dimension-grid"></div>
+    </div>
+
+    <button type="button" class="reset-btn" id="reset-btn">Evaluate another essay</button>
+
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">NibandhAI — self-hosted essay evaluation, scored against 15 independent rubric dimensions.</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
