@@ -71,10 +71,9 @@ Runs first, before any LLM calls. Pure Python, no model involved:
 
 ### 4. The evaluation graph (`graph.py`, built with LangGraph)
 
-This is the core of the system. `build_graph(llm)` builds and compiles a
-graph shaped like this:
+This is the architecture of the system:
 
-<img width="1117" height="280" alt="NibandhAI graph" src="https://github.com/user-attachments/assets/4c511f0b-1d5b-4f6a-bbaf-93f1e4e41aa7" />
+<img width="1597" height="985" alt="architecture" src="https://github.com/user-attachments/assets/3f1aa427-6fe6-4dac-9dc5-fd8f763fd2d1" />
 
 
 **State.** The graph's shared state (`UPSC`, a `TypedDict`) carries the
