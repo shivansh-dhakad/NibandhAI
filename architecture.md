@@ -74,23 +74,8 @@ Runs first, before any LLM calls. Pure Python, no model involved:
 This is the core of the system. `build_graph(llm)` builds and compiles a
 graph shaped like this:
 
-```
-                 ┌── topic_evaluation ──┐
-                 ├── scope ──────────────┤
-                 ├── relevance ───────────┤
-                 ├── introduction ────────┤
-                 ├── logical_organization ┤
- preprocess ──▶  ├── coherence ───────────┼──▶ aggregate ──▶ judge ──▶ final_report ──▶ END
-                 ├── analytical_depth ────┤
-                 ├── multidimensional_coverage
-                 ├── examples ────────────┤
-                 ├── arguments ───────────┤
-                 ├── balance ─────────────┤
-                 ├── originality ─────────┤
-                 ├── language ────────────┤
-                 ├── conclusion ──────────┤
-                 └── overall_consistency ─┘
-```
+<img width="1117" height="280" alt="NibandhAI graph" src="https://github.com/user-attachments/assets/4c511f0b-1d5b-4f6a-bbaf-93f1e4e41aa7" />
+
 
 **State.** The graph's shared state (`UPSC`, a `TypedDict`) carries the
 topic/essay, the preprocessing output (paragraphs, sentence tags, word
